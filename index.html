@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SEU NOME | Criadora de conteúdo UGC</title>
-<meta name="description" content="SEU NOME, criadora de conteúdo UGC. Vídeos autênticos, com cara de recomendação de amiga, que fazem a sua marca vender mais.">
+<title>Ste Santos | Criadora de conteúdo UGC</title>
+<meta name="description" content="Ste Santos, criadora de conteúdo UGC em Caraguatatuba, SP. Conteúdo com estética, estratégia e verdade para marcas de wellness, moda, cuidado pessoal e muito mais.">
 
-<!-- Fontes do Google: Fraunces (títulos) e Plus Jakarta Sans (textos) -->
+<!-- Fontes do Google: Inter Tight (títulos) e Inter (textos) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
   /* =========================================================
@@ -376,26 +376,120 @@
     .contador:nth-child(-n+2) { border-bottom: 1px solid rgba(255,255,255,.2); }
     .resultados, .depoimentos { grid-template-columns: 1fr 1fr; }
   }
+  /* ===== CELULAR E TABLET: layout compacto, para ver mais coisas por tela ===== */
   @media (max-width: 860px) {
-    .capa-grid, .sobre-grid, .contato-grid { grid-template-columns: 1fr; }
-    .capa-foto { max-width: 400px; width: calc(100% - 20px); margin-inline: auto; }
-    .sobre-foto { max-width: 420px; width: 100%; }
-    .destaques-grid { grid-template-columns: 1fr; max-width: 360px; margin-inline: auto; gap: 40px; }
-    .galeria { grid-template-columns: repeat(2, 1fr); }
+    :root { --secao: 44px; }
+    .cabecalho-secao { margin-bottom: 20px; }
+    .contato-grid { grid-template-columns: 1fr; gap: 28px; }
+
+    /* Capa: foto menor, com os números ao lado */
+    .capa { padding-top: 92px; padding-bottom: 28px; }
+    .capa-grid { grid-template-columns: 1fr 1fr; grid-template-areas: "rot rot" "nome nome" "frase frase" "foto nums" "bot bot"; gap: 0 18px; align-items: start; }
+    .capa-grid > div:first-child { display: contents; }
+    .capa .rotulo { grid-area: rot; justify-self: start; font-size: .64rem; }
+    .capa-nome { grid-area: nome; font-size: clamp(2.5rem, 11vw, 4rem); }
+    .capa-frase { grid-area: frase; margin-top: 12px; font-size: 1rem; }
+    .capa-foto { grid-area: foto; margin-top: 20px; }
+    .capa-foto::before { inset: 8px -8px -8px 8px; }
+    .capa-numeros { grid-area: nums; align-self: center; flex-direction: column; gap: 14px; margin-top: 20px; padding-top: 0; border-top: 0; }
+    .capa-numeros strong { font-size: 1.7rem; }
+    .capa-botoes { grid-area: bot; margin-top: 22px; }
+
+    /* Sobre: foto pequena ao lado do título */
+    .sobre-grid { grid-template-columns: 108px 1fr; grid-template-areas: "foto rot" "foto titulo" "texto texto" "ent ent"; gap: 0 16px; align-items: start; }
+    .sobre-grid > .sobre-texto { display: contents; }
+    .sobre-foto { grid-area: foto; }
+    .sobre-foto .moldura { box-shadow: var(--sombra); }
+    .sobre-texto .rotulo { grid-area: rot; align-self: end; margin-bottom: 6px; }
+    .sobre-texto h2 { grid-area: titulo; font-size: 1.4rem; }
+    .sobre-texto [data-sobre-paragrafos] { grid-area: texto; }
+    .sobre-texto .entregas { grid-area: ent; }
+
+    /* Destaques: 3 vídeos por linha */
+    .destaques-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .video-tag { font-size: .54rem; padding: 3px 6px; left: 6px; top: 6px; }
+    .play { width: 42px; height: 42px; }
+    .play svg { width: 15px; height: 15px; margin-left: 3px; }
+    .video-info { padding-top: 8px; }
+    .video-numero { font-size: 1.2rem; }
+    .video-rotulo { font-size: .56rem; letter-spacing: .06em; margin-top: 3px; }
+    .video-titulo { font-size: .74rem; line-height: 1.25; margin-top: 6px; }
+    .video-contexto { display: none; }
+
+    /* Trabalhos: filtros menores e 3 vídeos por linha */
+    .filtros-dica { font-size: .92rem; margin-bottom: 10px; }
+    .filtros { gap: 6px; margin-bottom: 18px; }
+    .filtro { padding: 8px 8px 8px 10px; font-size: .78rem; gap: 6px; }
+    .filtro .qtd { font-size: .66rem; min-width: 20px; padding: 3px 5px; }
+    .galeria { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .mini-play { width: 36px; height: 36px; }
+    .mini-play svg { width: 13px; height: 13px; margin-left: 3px; }
+    .trabalho .legenda { padding-top: 6px; }
+    .trabalho .legenda small { font-size: .56rem; letter-spacing: .06em; }
+    .trabalho .legenda strong { font-size: .76rem; line-height: 1.25; }
+    .trabalho .legenda span:not(.sr-only) { display: none; }
+
+    /* Vídeo tocando: ocupa a linha inteira para assistir grande */
+    .em-destaque { grid-column: 1 / -1; }
+    .em-destaque .video-capa, .em-destaque .moldura { width: 100%; max-width: 360px; margin-inline: auto; }
+    .em-destaque .video-info, .em-destaque .legenda { text-align: center; }
+
+    /* Serviços em 2 colunas */
+    .servicos-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .servico { padding: 16px 14px; }
+    .servico h3 { font-size: .92rem; margin-top: 6px; }
+    .servico p { font-size: .8rem; line-height: 1.5; }
+
+    .subtitulo { margin: 32px 0 14px; }
     .resultados, .depoimentos { grid-template-columns: 1fr; }
   }
   @media (max-width: 560px) {
-    .servicos-grid { grid-template-columns: 1fr; }
     .entregas ul { grid-template-columns: 1fr; }
-    .capa-botoes .btn { flex: 1 1 100%; }
-    .capa-foto::before { inset: 12px -12px -12px 12px; }
+    .capa-botoes .btn { flex: 1 1 0; padding: 14px 10px; font-size: .8rem; }
     .contador { padding-inline: 14px; }
-    .galeria { gap: 12px; }
-    .filtro { padding: 10px 10px 10px 14px; font-size: .84rem; gap: 8px; }
-    .mini-play { width: 44px; height: 44px; }
-    .trabalho .legenda strong { font-size: 1rem; }
+    .contador .contador-valor { font-size: 1.7rem; }
   }
-</style>
+
+  /* =========================================================
+     ESTILO "CLUBE" (escolhido em 01/12/2026)
+     Cores e fontes do site. Para mudar uma cor, troque o código aqui.
+     ========================================================= */
+  :root {
+    --creme: #eeede8;          /* fundo principal (cinza bem claro) */
+    --creme-2: #e3e2dc;        /* fundo alternativo */
+    --papel: #f7f7f3;          /* cards claros */
+    --tinta: #1b1c1a;          /* texto principal, botões e faixas escuras */
+    --tinta-2: #5f615c;        /* texto secundário */
+    --azul: #1b1c1a;           /* botões e números (grafite) */
+    --azul-2: #000000;         /* botão ao passar o mouse */
+    --laranja: #1b1c1a;        /* linhas e detalhes */
+    --laranja-t: #4a4c48;
+    --pessego: #d6f35a;        /* verde-lima sobre fundo escuro */
+    --lima: #d6f35a;           /* verde-lima de destaque */
+    --linha: rgba(27,28,26,.14);
+    --linha-forte: rgba(27,28,26,.28);
+    --titulo: "Inter Tight", "Segoe UI", sans-serif;
+    --texto: "Inter", "Segoe UI", system-ui, sans-serif;
+    --raio: 8px;
+    --raio-p: 999px;
+  }
+  h1, h2, h3, .video-numero, .resultado li strong { font-weight: 800; letter-spacing: -0.035em; }
+  .capa-nome, .rodape-nome { font-weight: 800; }
+  /* Palavras em destaque: marca-texto verde-lima, sem itálico */
+  h1 em, h2 em, h3 em, .rodape-nome em { font-style: normal; color: var(--tinta); background: var(--lima); padding: 0 .12em; border-radius: 4px; }
+  .capa-nome em, .rodape-nome em { width: fit-content; }
+  .faixa-lista li, .servico-num, .contador-valor .suf, .depoimento blockquote::before { font-style: normal; }
+  .faixa-lista li { font-family: var(--titulo); font-weight: 800; }
+  .faixa-lista li::after { background: var(--lima); border-radius: 50%; }
+  .sobre-texto [data-sobre-paragrafos] p:first-child { font-family: var(--texto); font-weight: 600; }
+  .depoimento blockquote { font-family: var(--texto); font-weight: 500; font-size: 1rem; }
+  .capa-foto .moldura, .capa-foto::before { border-radius: 6px; }
+  .play, .mini-play { background: var(--lima); }
+  .play svg, .mini-play svg { fill: var(--tinta); }
+  .contadores { background: var(--tinta); }
+  .contador-valor, .contador-valor .suf { color: var(--lima); }
+  .filtro[aria-pressed="true"] .qtd { background: var(--lima); color: var(--tinta); }
+  .btn-primario { box-shadow: none; }</style>
 </head>
 <body>
   <a href="#conteudo" class="pular">Pular para o conteúdo</a>
@@ -603,36 +697,39 @@ const CONFIG = {
 
   // EDITE AQUI: seus dados principais
   perfil: {
-    nome: "SEU NOME",
-    nomeCapa: "SEU <em>NOME</em>",           // nome grande da capa (o que estiver dentro de <em> fica em itálico azul)
-    profissao: "Criadora de conteúdo UGC · Sua cidade",
-    frase: "Eu transformo o seu produto em vídeos reais, com cara de recomendação de amiga, que prendem a atenção e fazem as pessoas comprarem."
+    nome: "Ste Santos",
+    nomeCapa: "Ste <em>Santos</em>",          // nome grande da capa (o que estiver dentro de <em> ganha o marca-texto verde)
+    profissao: "Criadora de conteúdo UGC · Caraguatatuba, SP",
+    frase: "Eu transformo o seu produto em conteúdo com estética, estratégia e verdade, do tipo que faz as pessoas quererem viver o que eu estou vivendo."
   },
 
   // EDITE AQUI: os três números curtos da capa (só números reais)
   numerosCapa: [
-    { valor: "00",  rotulo: "vídeos entregues" },
-    { valor: "00",  rotulo: "marcas atendidas" },
-    { valor: "00",  rotulo: "views somadas" }
+    { valor: "+100",   rotulo: "vídeos entregues" },
+    { valor: "+90",    rotulo: "marcas atendidas" },
+    { valor: "1,6 mi", rotulo: "views no maior vídeo" }
   ],
 
   // EDITE AQUI: foto da capa
-  fotoCapa: { imagem: "", gradiente: G.por, alt: "Foto de SEU NOME, criadora de conteúdo UGC" },
+  fotoCapa: { imagem: "foto-capa.jpg", gradiente: G.por, alt: "Ste Santos, criadora de conteúdo UGC" },
 
   // EDITE AQUI: marcas com quem você já trabalhou (aparecem na faixa que desliza)
   marcasTitulo: "Marcas que já confiaram no meu trabalho",
   marcas: [
-    "Marca 1", "Marca 2", "Marca 3", "Marca 4", "Marca 5", "Marca 6", "Marca 7", "Marca 8"
+    "Pink Perfect", "L'Oréal Paris", "Under Armour", "Dove", "Sallve", "Magalu", "Eudora", "ALLBRVE",
+    "TNC", "Kaisan", "Dermage", "Lojão do Brás", "Toda Up", "Akmos"
   ],
 
   // EDITE AQUI: seção Sobre mim
   sobre: {
-    titulo: "Prazer, eu sou quem dá <em>voz</em> à sua marca",
+    titulo: "Prazer, eu sou a <em>Ste</em>",
     paragrafos: [
-      "Oi, eu sou a SEU NOME! Gravo os meus vídeos do jeito que eu converso com as minhas amigas: com verdade, carinho e aquela sinceridade de quem usa o produto de verdade.",
-      "Cuido de tudo, do roteiro à edição, para entregar um conteúdo bonito, natural e pensado para vender. Escreva aqui um pouco da sua rotina, do que você ama e do que faz o seu conteúdo ser único."
+      "Tenho 31 anos, sou mãe dos gêmeos Art e Elai, de 3 anos, e divido a vida com o Gabriel em Caraguatatuba, no Litoral Norte de São Paulo. Amo morar perto da praia, viajar e viver coisas novas.",
+      "O esporte faz parte da rotina da família inteira: corrida de rua, CrossFit, musculação e HYROX. Em 2026, comemorei meus 31 anos correndo 31 km.",
+      "Sou formada em Moda e trabalho com varejo, fotografia, direção criativa e marketing desde 2014. Também fundei a Coletivo Company, minha agência de conteúdo. Por isso enxergo cada projeto pelos dois lados: o da criadora e o da marca.",
+      "No meu conteúdo, estética e estratégia andam juntas. Transformo momentos comuns da rotina em vídeos que geram identificação, tanto para fortalecer a sua marca quanto para performar no tráfego pago."
     ],
-    foto: { imagem: "", gradiente: G.laranja, alt: "Retrato de SEU NOME sorrindo" },
+    foto: { imagem: "foto-sobre.jpg", gradiente: G.laranja, alt: "Retrato da Ste Santos" },
     entregasTitulo: "O que vai junto com cada vídeo",
     entregas: [
       "Roteiro aprovado antes da gravação",
@@ -645,47 +742,49 @@ const CONFIG = {
   },
 
   // EDITE AQUI: seus três melhores conteúdos
-  // "link" é o endereço do vídeo (YouTube ou Instagram). O vídeo toca dentro do card.
-  // "capa" é a imagem vertical 9:16 (arquivo na pasta do site, exemplo: capa-1.jpg).
+  // "link" é o endereço do vídeo (YouTube, Instagram ou TikTok). O vídeo toca dentro do card.
+  // "capa" é a imagem vertical 9:16 (arquivo na pasta do site).
   // Se "link" ficar vazio, o card aparece sem botão de play.
+  // Deixe "imagem" vazio: a capa sai do próprio vídeo do YouTube. Para Instagram ou TikTok, a capa precisa ser um arquivo na pasta.
+  // Enquanto nenhum vídeo tiver link, a seção de destaques fica escondida.
+  // PENDENTE: links dos 3 vídeos e marca/título dos vídeos 2 e 3.
   destaquesTitulo: "Três vídeos que <em>performaram</em>",
   destaquesIntro: "Conteúdos UGC feitos para marcas, mostrando o produto em uso real.",
   destaques: [
     {
       link: "",                                                   // EDITE AQUI: link do vídeo 1
-      capa: { imagem: "", gradiente: G.azul, alt: "Capa do vídeo 1" },
+      capa: { imagem: "", gradiente: G.azul, alt: "Capa do vídeo da Pink Perfect" },
       tag: "Beleza",
-      numero: "00 mil",
+      numero: "1,6 mi",
       rotuloNumero: "views no reels",
-      titulo: "Título do vídeo 1",
-      contexto: "Nome da marca · onde foi publicado"
+      titulo: "Pink Perfect",
+      contexto: "Publicado no Instagram"
     },
     {
       link: "",                                                   // EDITE AQUI: link do vídeo 2
-      capa: { imagem: "", gradiente: G.laranja, alt: "Capa do vídeo 2" },
-      tag: "Casa",
-      numero: "00 mil",
-      rotuloNumero: "views no reels",
-      titulo: "Título do vídeo 2",
-      contexto: "Nome da marca · onde foi publicado"
+      capa: { imagem: "", gradiente: G.laranja, alt: "Capa do vídeo de tecnologia" },
+      tag: "Tecnologia",
+      numero: "1,5 mi",
+      rotuloNumero: "views no TikTok",
+      titulo: "Marca a confirmar",
+      contexto: "Publicado no TikTok"
     },
     {
       link: "",                                                   // EDITE AQUI: link do vídeo 3
-      capa: { imagem: "", gradiente: G.noite, alt: "Capa do vídeo 3" },
-      tag: "Moda",
-      numero: "00 mil",
+      capa: { imagem: "", gradiente: G.noite, alt: "Capa do vídeo de haircare" },
+      tag: "Haircare",
+      numero: "312 mil",
       rotuloNumero: "views no reels",
-      titulo: "Título do vídeo 3",
-      contexto: "Nome da marca · onde foi publicado"
+      titulo: "Marca a confirmar",
+      contexto: "Publicado no Instagram"
     }
   ],
-
   // EDITE AQUI: nichos (botões de filtro)
   // Só aparecem os nichos que tiverem pelo menos um vídeo.
   trabalhosTitulo: "Um portfólio para cada <em>tipo</em> de marca",
   trabalhosIntro: "Escolha um nicho para ver os vídeos daquela categoria. Clique em qualquer vídeo para assistir aqui mesmo.",
   nichos: [
-    "Beleza", "Casa", "Comida", "Moda", "Fitness"
+    "Wellness", "Moda", "Cuidado pessoal", "Acessórios", "Casa e decoração", "Experiências", "Empreendedorismo"
   ],
 
   // EDITE AQUI: seus vídeos do YouTube
@@ -696,14 +795,44 @@ const CONFIG = {
   // "nichos" pode ter um ou vários nichos (escritos igual à lista acima).
   //   O vídeo aparece em todos os filtros que estiverem na lista dele.
   trabalhos: [
-    { marca: "Nome da marca", titulo: "Rotina de skincare",        youtube: "", gradiente: G.azul,    nichos: ["Beleza"] },
-    { marca: "Nome da marca", titulo: "Organização da cozinha",    youtube: "", gradiente: G.laranja, nichos: ["Casa", "Comida"] },
-    { marca: "Nome da marca", titulo: "Receita rápida do dia a dia", youtube: "", gradiente: G.areia, nichos: ["Comida"] },
-    { marca: "Nome da marca", titulo: "Look para o fim de semana", youtube: "", gradiente: G.noite,   nichos: ["Moda"] },
-    { marca: "Nome da marca", titulo: "Treino em casa",            youtube: "", gradiente: G.por,     nichos: ["Fitness", "Casa"] },
-    { marca: "Nome da marca", titulo: "Maquiagem em 5 minutos",    youtube: "", gradiente: G.laranja, nichos: ["Beleza", "Moda"] },
-    { marca: "Nome da marca", titulo: "Lanche pós-treino",         youtube: "", gradiente: G.azul,    nichos: ["Fitness", "Comida"] },
-    { marca: "Nome da marca", titulo: "Cantinho aconchegante",     youtube: "", gradiente: G.areia,   nichos: ["Casa"] }
+    // Wellness, esporte e moda fitness
+    { marca: "Experimentai",       titulo: "Minha fase wellness",               youtube: "2h_gEEjItOo", nichos: ["Wellness"] },
+    { marca: "ALLBRVE + TNC",      titulo: "Dia de Hyper Fitness Racing",       youtube: "ZMoXJw13r5Y", nichos: ["Wellness", "Moda"] },
+    { marca: "Akmos",              titulo: "Cuidado que começa de dentro",      youtube: "s43TG2DlkMk", nichos: ["Wellness", "Moda"] },
+    { marca: "ALLBRVE",            titulo: "O look passou no teste?",           youtube: "660inAtUuiw", nichos: ["Wellness", "Moda"] },
+    { marca: "Strongest Supplements", titulo: "Treino com energia compartilhada", youtube: "Ae_DrkoeIjg", nichos: ["Wellness"] },
+    { marca: "Lymr",               titulo: "Creatina virou hábito",             youtube: "HiOZIG6dsuw", nichos: ["Wellness"] },
+    { marca: "Kaisan",             titulo: "Me apaixonei por um look claro",    youtube: "q5MAUzACuE8", nichos: ["Wellness", "Moda"] },
+    { marca: "TNC",                titulo: "Performance, proteção e estilo",    youtube: "k-rN-OCzZnc", nichos: ["Wellness", "Moda", "Acessórios"] },
+    { marca: "Fita Up",            titulo: "A calcinha certa para o treino",    youtube: "XPsDLyligZc", nichos: ["Wellness", "Cuidado pessoal"] },
+    { marca: "MOVE",               titulo: "Presente de Dia das Mães",          youtube: "_lFoq8jQJjk", nichos: ["Wellness"] },
+    { marca: "Kaisan",             titulo: "O look que te acompanha",           youtube: "bvQzKu2s2Gk", nichos: ["Wellness", "Moda"] },
+    { marca: "Fillgas",            titulo: "Conheça a Fillgas",                 youtube: "3QUs3hSrr-E", nichos: ["Wellness"] },
+    { marca: "Fita Up",            titulo: "Fita Up agora é Toda Up",           youtube: "vS7XOVfh93E", nichos: ["Wellness", "Moda"] },
+    { marca: "Amo Positano",       titulo: "O detalhe que muda o resultado",    youtube: "YwLN76WoESw", nichos: ["Wellness", "Moda"] },
+    { marca: "Pink Perfect",       titulo: "Mãe de gêmeos e autocuidado",       youtube: "H17vc4815pQ", nichos: ["Wellness", "Cuidado pessoal"] },
+    { marca: "Jui",                titulo: "Refri sem peso na consciência",     youtube: "5p9ms-hJ7hU", nichos: ["Wellness"] },
+    { marca: "Peak Beauty",        titulo: "No ritmo da corredora",             youtube: "TZjfbuuhCkc", nichos: ["Wellness", "Cuidado pessoal"] },
+    { marca: "Deusa Suplementos",  titulo: "Dia dos Namorados com cuidado",     youtube: "qXJi1A4BzoI", nichos: ["Wellness"] },
+    // Moda
+    { marca: "Lojão do Brás",      titulo: "Tendências do Pinterest",           youtube: "IELWDyjMUeM", nichos: ["Moda"] },
+    { marca: "Tricoteen",          titulo: "Vitória Régia em novos tamanhos",   youtube: "ZkjXlhKfOec", nichos: ["Moda"] },
+    { marca: "Lojão do Brás",      titulo: "Jeans, a peça coringa",             youtube: "vu04jOZGBRE", nichos: ["Moda"] },
+    // Cuidado pessoal
+    { marca: "Dermage",            titulo: "Uma mudança puxa a outra",          youtube: "KyMs_T37kQU", nichos: ["Cuidado pessoal"] },
+    { marca: "G Beauty",           titulo: "Salvando o cabelo pós-corrida",     youtube: "7KReTOucm88", nichos: ["Cuidado pessoal"] },
+    { marca: "Pink Perfect",       titulo: "5 hacks que mudaram minha pele",    youtube: "YF-XJ0gWEKo", nichos: ["Cuidado pessoal"] },
+    { marca: "Pink Perfect",       titulo: "Glass skin em 1 passo",             youtube: "cYulgru3DZ8", nichos: ["Cuidado pessoal"] },
+    { marca: "Diego Cardoso Hair", titulo: "Produtos Iszi no salão",            youtube: "mbc6912_DPs", nichos: ["Cuidado pessoal", "Experiências"] },
+    { marca: "Aura Beauty",        titulo: "Linha Aphrodite Garden",            youtube: "FBNKhVCeuMk", nichos: ["Cuidado pessoal"] },
+    { marca: "Dove",               titulo: "Desodorante para o corpo inteiro",  youtube: "rGXwfVvzudI", nichos: ["Cuidado pessoal"] },
+    { marca: "Iszi",               titulo: "Esqueceu algo?",                    youtube: "G-S0n29DT5s", nichos: ["Cuidado pessoal"] },
+    { marca: "Aura Beauty",        titulo: "Magic Butter",                      youtube: "6EEkYbYUsN0", nichos: ["Cuidado pessoal"] },
+    { marca: "Box Scarlet",        titulo: "A edição de junho",                 youtube: "IAvWWJ4KcH8", nichos: ["Cuidado pessoal"] },
+    // Acessórios, casa, empreendedorismo
+    { marca: "Gold Clean",         titulo: "Como eu cuido dos meus acessórios", youtube: "JTXcamfFgxs", nichos: ["Acessórios"] },
+    { marca: "Render Arte",        titulo: "Quadros para o meu cantinho",       youtube: "PtqpUksmmHg", nichos: ["Casa e decoração"] },
+    { marca: "Rimele",             titulo: "Fabricação nacional",               youtube: "yr7Ja1bvaks", nichos: ["Empreendedorismo"] }
   ],
 
   // EDITE AQUI: seus serviços
@@ -724,44 +853,48 @@ const CONFIG = {
   numerosRotulo: "Números e depoimentos",
   numerosTitulo: "Resultados que falam <em>por mim</em>",
   contadores: [
-    { valor: 0, casas: 0, prefixo: "",  sufixo: " mil",  rotulo: "views no vídeo de maior alcance" },
-    { valor: 0, casas: 0, prefixo: "",  sufixo: " dias", rotulo: "prazo médio de entrega após receber o produto" },
-    { valor: 0, casas: 0, prefixo: "",  sufixo: "",      rotulo: "marcas que voltaram a contratar" },
-    { valor: 0, casas: 0, prefixo: "",  sufixo: " anos", rotulo: "criando conteúdo" }
+    { valor: 1.6, casas: 1, prefixo: "",     sufixo: " mi",   rotulo: "views no vídeo de maior alcance" },
+    { valor: 7,   casas: 0, prefixo: "5 a ", sufixo: " dias", rotulo: "prazo de entrega após receber o produto" },
+    { valor: 43,  casas: 0, prefixo: "",     sufixo: "",      rotulo: "marcas que voltaram a contratar" },
+    { valor: 2,   casas: 0, prefixo: "+",    sufixo: " anos", rotulo: "na parceria mais longa" }
   ],
 
   // EDITE AQUI: cards abaixo dos números
   // Cada card pode ter "texto" (um parágrafo) e/ou "metricas" (lista de resultados de campanha).
   //   Exemplo de métrica: { nome: "Vendas no período", valor: "+62%" }
-  // Se não tiver resultados de campanha ainda, deixe a lista vazia: resultados: []
   resultadosTitulo: "Resultados de <em>campanha</em>",
   resultados: [
-    { rotulo: "Campanha", titulo: "Nome da marca", metricas: [ { nome: "Views", valor: "00 mil" }, { nome: "Salvamentos", valor: "000" } ] },
-    { rotulo: "Recorrência", titulo: "Parceria contínua", texto: "Conte aqui uma parceria de longo prazo, com quantos meses ou quantas entregas." },
-    { rotulo: "Por campanha", titulo: "Primeira escolha", texto: "Conte aqui sobre marcas que voltam a chamar você a cada nova campanha." }
+    { rotulo: "Vendas orgânicas", titulo: "Toda Up",         texto: "17 vendas com um repost orgânico da marca, sem investir em tráfego pago." },
+    { rotulo: "Performance",      titulo: "1,6 mi de views", texto: "O vídeo passou de 1,6 milhão de visualizações e a marca ainda usou o material em tráfego pago, gerando vendas." },
+    { rotulo: "Recontratação",    titulo: "Lojão do Brás",   texto: "A marca voltou a contratar para uma nova produção de conteúdo." }
   ],
 
   // EDITE AQUI: depoimentos de clientes
-  // Enquanto a lista estiver vazia, o bloco de depoimentos fica escondido.
-  // Exemplo: { texto: "Fala da marca.", nome: "Nome da pessoa", empresa: "Empresa", cor: "#0049a4" }
-  depoimentos: [],
+  // Se a lista ficar vazia, o bloco de depoimentos some.
+  depoimentos: [
+    { texto: "Conheci a Sté por indicação e desde o primeiro contato ela sempre foi atenciosa, alto astral e muito criativa! A Sté veste a camisa e dá o seu melhor em absolutamente tudo que faz, tem brilho no olhar e uma dedicação inspiradora!", nome: "Chicas Sirenas", empresa: "@chicassirenas", cor: "#3a3b38" },
+    { texto: "Ste, você brilhou muito, vi que realmente se empenhou em todas as entregas, trouxe com muita excelência o que pedimos, o time aqui ficou bem animado com tudo. Parabéns mesmo!", nome: "LeFruit", empresa: "@lefruitcosmetic", cor: "#3a3b38" },
+    { texto: "Amei, ficou perfeito, linda, linda, linda! Arrasou demais. Em breve teremos vários lançamentos, vou te chamar de novo!", nome: "Koasis Beauty", empresa: "@koasisbeauty.oficial", cor: "#3a3b38" }
+  ],
 
   // EDITE AQUI: contato e redes sociais
+
   contato: {
     titulo: "Bora criar algo que <em>vende</em>?",
     intro: "Me conte sobre a sua marca e o seu produto. Eu respondo rápido com uma proposta personalizada.",
-    email: "seuemail@email.com",
-    whatsapp: "(00) 00000-0000",
-    instagram: "@seuusuario",
-    mensagemWhatsapp: "Olá! Vi o seu portfólio e quero conversar sobre uma parceria."
+    email: "ugcstesantos@gmail.com",
+    whatsapp: "(11) 94636-6751",
+    instagram: "@_stpha",
+    mensagemWhatsapp: "Olá, Ste! Vi o seu portfólio e quero conversar sobre uma parceria."
   },
 
   // EDITE AQUI: redes sociais do rodapé (coloque o link completo de cada uma)
   redes: [
-    { nome: "Instagram", link: "https://instagram.com/seuusuario" },
-    { nome: "TikTok",    link: "https://tiktok.com/@seuusuario" },
-    { nome: "WhatsApp",  link: "https://wa.me/5500000000000" },
-    { nome: "E-mail",    link: "mailto:seuemail@email.com" }
+    { nome: "Instagram", link: "https://instagram.com/_stpha" },
+    { nome: "TikTok",    link: "https://tiktok.com/@_stpha" },
+    { nome: "YouTube",   link: "https://youtube.com/@stpha.santos" },
+    { nome: "WhatsApp",  link: "https://wa.me/5511946366751" },
+    { nome: "E-mail",    link: "mailto:ugcstesantos@gmail.com" }
   ]
 };
 
@@ -769,6 +902,24 @@ const CONFIG = {
    DAQUI PARA BAIXO É O FUNCIONAMENTO DO SITE (não precisa editar)
    ========================================================================== */
 document.documentElement.classList.add("js");
+
+// Sempre abrir o site no início da página
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";   // o navegador não volta para onde parou
+if (location.hash) history.replaceState(null, "", location.pathname + location.search); // tira o "#secao" do endereço
+window.scrollTo(0, 0);
+window.addEventListener("load", () => window.scrollTo(0, 0));
+window.addEventListener("pageshow", e => { if (e.persisted) window.scrollTo(0, 0); });
+
+// Links do menu rolam até a seção sem colocar "#" no endereço (assim, quem copiar o link abre no início)
+document.addEventListener("click", e => {
+  const link = e.target.closest('a[href^="#"]');
+  if (!link || link.getAttribute("href").length < 2) return;
+  const alvo = document.querySelector(link.getAttribute("href"));
+  if (!alvo) return;
+  e.preventDefault();
+  const suave = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  alvo.scrollIntoView({ behavior: suave ? "smooth" : "auto", block: "start" });
+});
 const $ = (s, el = document) => el.querySelector(s);
 const C = CONFIG;
 
@@ -811,11 +962,17 @@ $("[data-sobre-paragrafos]").innerHTML = C.sobre.paragrafos.map(p => `<p>${p}</p
 $("[data-entregas-titulo]").textContent = C.sobre.entregasTitulo;
 $("[data-entregas]").innerHTML = C.sobre.entregas.map(e => `<li>${e}</li>`).join("");
 
-// Destaques
-if (C.destaques.length) {
+// Destaques: só aparecem os vídeos que têm link. Sem nenhum link, a seção some.
+// Se a capa ficar vazia e o vídeo for do YouTube, a capa é puxada do próprio vídeo.
+const destaquesProntos = C.destaques.filter(d => d.link);
+destaquesProntos.forEach(d => {
+  const yt = d.link.match(/(?:shorts\/|youtu\.be\/|[?&]v=|embed\/)([\w-]{11})/);
+  if (!d.capa.imagem && yt) d.capa.imagem = `https://i.ytimg.com/vi/${yt[1]}/oar2.jpg`;
+});
+if (destaquesProntos.length) {
   $("[data-destaques-titulo]").innerHTML = C.destaquesTitulo;
   $("[data-destaques-intro]").textContent = C.destaquesIntro;
-  $("[data-destaques]").innerHTML = C.destaques.map((d, i) => {
+  $("[data-destaques]").innerHTML = destaquesProntos.map((d, i) => {
     const tag = d.link ? "a" : "div";
     const atributos = d.link ? `href="${d.link}" data-video="${d.link}"` : "";
     return `
@@ -999,14 +1156,17 @@ function enderecoEmbed(link) {
   if (yt) return { tipo: "youtube", src: `https://www.youtube.com/embed/${yt[1]}?autoplay=1&playsinline=1&rel=0` };
   const ig = link.match(/instagram\.com\/(?:[\w.]+\/)?(?:reel|p)\/([\w-]+)/);
   if (ig) return { tipo: "instagram", src: `https://www.instagram.com/reel/${ig[1]}/embed/` };
+  const tt = link.match(/tiktok\.com\/.*video\/(\d+)/);
+  if (tt) return { tipo: "tiktok", src: `https://www.tiktok.com/player/v1/${tt[1]}?autoplay=1&rel=0` };
   return null;
 }
 let tocandoAgora = null;
 function pararVideo() {
   if (!tocandoAgora) return;
-  const { quadro, original } = tocandoAgora;
+  const { quadro, original, item } = tocandoAgora;
   quadro.innerHTML = original;
   quadro.classList.remove("tocando");
+  item.classList.remove("em-destaque");
   quadro.style.aspectRatio = ""; quadro.style.height = "";
   tocandoAgora = null;
 }
@@ -1021,13 +1181,16 @@ document.addEventListener("click", e => {
   pararVideo();
   const original = quadro.innerHTML;
   const titulo = card.querySelector(".video-titulo, .legenda strong");
+  const item = card.closest(".trabalho") || card;      // no celular, o vídeo tocando ocupa a linha inteira
+  item.classList.add("em-destaque");
   quadro.classList.add("tocando");
   if (embed.tipo === "instagram") {                    // o player do Instagram precisa de um pouco mais de altura
     quadro.style.aspectRatio = "auto";
     quadro.style.height = Math.round(quadro.offsetWidth * 16 / 9 + 140) + "px";
   }
   quadro.innerHTML = `<iframe src="${embed.src}" title="${titulo ? titulo.textContent : "Vídeo"}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no"></iframe>`;
-  tocandoAgora = { quadro, original };
+  tocandoAgora = { quadro, original, item };
+  if (window.innerWidth <= 860) item.scrollIntoView({ behavior: "smooth", block: "center" });
 });
 // Ao trocar de filtro, o vídeo que estava tocando para
 document.addEventListener("click", e => { if (e.target.closest(".filtro")) pararVideo(); });
