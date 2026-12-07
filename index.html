@@ -303,7 +303,7 @@
   .depoimento blockquote { margin: 0; font-family: var(--titulo); font-size: 1.1rem; font-weight: 400; line-height: 1.5; }
   .depoimento blockquote::before { content: "“"; display: block; font-family: var(--titulo); font-size: 3.4rem; font-style: italic; line-height: .6; color: var(--laranja); margin-bottom: 10px; }
   .depoimento figcaption { display: flex; align-items: center; gap: 12px; }
-  .avatar { width: 44px; height: 44px; border-radius: 50%; flex: none; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: .9rem; }
+  .avatar { width: 56px; height: 56px; border-radius: 50%; flex: none; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: .9rem; object-fit: cover; border: 1px solid var(--linha); }
   .depoimento figcaption strong { display: block; font-size: .93rem; }
   .depoimento figcaption span { font-size: .84rem; color: var(--tinta-2); }
 
@@ -489,7 +489,8 @@
   .contadores { background: var(--tinta); }
   .contador-valor, .contador-valor .suf { color: var(--lima); }
   .filtro[aria-pressed="true"] .qtd { background: var(--lima); color: var(--tinta); }
-  .btn-primario { box-shadow: none; }</style>
+  .btn-primario { box-shadow: none; }
+  .servicos h2 em, .servicos h3 em { color: var(--tinta); }   /* palavra com marca-texto legível na faixa escura */</style>
 </head>
 <body>
   <a href="#conteudo" class="pular">Pular para o conteúdo</a>
@@ -681,7 +682,7 @@
    Assim nada inventado aparece: só entra o que for real.
 
    Dica: dentro dos títulos você pode usar <em>palavra</em> para deixar
-   uma palavra em itálico azul.
+   uma palavra com marca-texto verde-lima.
    ========================================================================== */
 
 // Gradientes usados quando não há foto (pode reaproveitar)
@@ -715,9 +716,24 @@ const CONFIG = {
 
   // EDITE AQUI: marcas com quem você já trabalhou (aparecem na faixa que desliza)
   marcasTitulo: "Marcas que já confiaram no meu trabalho",
+  // "marcasGrandes" são as mais conhecidas: o site coloca uma delas a cada 4 marcas,
+  // para sempre ter uma marca grande passando na tela.
+  marcasGrandes: [
+    "L'Oréal Paris", "Under Armour", "Dove", "Magalu", "OLX", "Perplexity", "Sallve", "Eudora"
+  ],
   marcas: [
-    "Pink Perfect", "L'Oréal Paris", "Under Armour", "Dove", "Sallve", "Magalu", "Eudora", "ALLBRVE",
-    "TNC", "Kaisan", "Dermage", "Lojão do Brás", "Toda Up", "Akmos"
+    "A.ba.nu", "Abracadabra", "Achadinhos Shopee", "Água de Sal", "AK Group", "Akmos", "ALLBRVE", "Amo Positano",
+    "Arcas Essentials", "Aura Beauty", "Beyoung", "Bluu", "Box Scarlet", "Carapaça 38", "Catita", "Celina Locks",
+    "Chicas Sirenas", "Cleanivy", "Comfort", "Conta pra Mim", "Cross Caraguá", "Crown'us Professional", "Dermage",
+    "Deusa Suplementos", "Diego Cardoso Hairstylist", "Draft", "Dra. Dani Monteagudo", "Experimentai", "Fillgas",
+    "Foccini Ótica", "G Beauty", "Go Suada", "Gold Clean", "Grow Nutrition", "Iszi", "Jui", "K10 Marketing Esportivo",
+    "Kaisan", "Koasis Beauty", "KOMO", "La Roccah", "Lady Bagunça", "LeFruit", "Lio", "LIQUIDZ", "Little Duck",
+    "Lojão do Brás", "Loovi", "Lumina Dermo & Skin", "Lymr", "Mai Mai", "Maitá", "Marinho Fitness", "Mascavo",
+    "Mellow Body", "Microdose Life", "Moranguete", "MOVE", "Nanui Swim", "Ollie", "OUI!", "Pacer", "Pamut", "Pangeia",
+    "Peak Beauty", "Pink Perfect", "Pipoca Pop Up", "Printze", "PSTN", "PUHRA", "Qualitá Joias", "Raquel Helena Nail",
+    "Rei da Promo", "Render Arte", "Rimele", "Rinca Wesky", "Saint Germain", "Sal Ceuticals", "São Swim", "Skin Beauty",
+    "Sou Actie", "Strongest Supplements", "Studio At Club", "Teeva", "TNC", "Toda Up", "Tricoteen",
+    "Valentina Castro Jewellery", "Wigow", "Yes Cosmetics"
   ],
 
   // EDITE AQUI: seção Sobre mim
@@ -751,7 +767,7 @@ const CONFIG = {
   destaquesIntro: "Conteúdos UGC feitos para marcas, mostrando o produto em uso real.",
   destaques: [
     {
-      link: "https://www.instagram.com/_stpha/reel/DOULyynkVNF/",       // EDITE AQUI: link do vídeo 1
+      link: "https://www.youtube.com/watch?v=aMNe1Y2SOXo",               // EDITE AQUI: link do vídeo 1 (publicado no Instagram, toca pelo YouTube)
       capa: { imagem: "capa-pinkperfect.jpg", gradiente: G.azul, alt: "Capa do vídeo da Pink Perfect sobre glass skin" },
       tag: "Beleza",
       numero: "1,6 mi",
@@ -760,7 +776,7 @@ const CONFIG = {
       contexto: "Pink Perfect · Instagram"
     },
     {
-      link: "https://www.tiktok.com/@_stpha/video/7602698956203756808",  // EDITE AQUI: link do vídeo 2
+      link: "https://youtube.com/shorts/m2bY0b8JLBQ",                    // EDITE AQUI: link do vídeo 2 (publicado no TikTok, toca pelo YouTube)
       capa: { imagem: "capa-magalu.jpg", gradiente: G.laranja, alt: "Capa do vídeo da Magalu sobre fantasia de Carnaval" },
       tag: "Tecnologia",
       numero: "1,5 mi",
@@ -769,7 +785,7 @@ const CONFIG = {
       contexto: "Magalu · TikTok"
     },
     {
-      link: "https://www.instagram.com/reel/DJAMni-yDwV/",              // EDITE AQUI: link do vídeo 3
+      link: "https://youtube.com/shorts/yEquVu7tQ3k",                    // EDITE AQUI: link do vídeo 3 (publicado no Instagram, toca pelo YouTube)
       capa: { imagem: "capa-iszi.jpg", gradiente: G.noite, alt: "Capa do vídeo da Iszi sobre autocuidado" },
       tag: "Haircare",
       numero: "312 mil",
@@ -803,11 +819,11 @@ const CONFIG = {
     { marca: "Lymr",               titulo: "Creatina virou hábito",             youtube: "HiOZIG6dsuw", nichos: ["Wellness"] },
     { marca: "Kaisan",             titulo: "Me apaixonei por um look claro",    youtube: "q5MAUzACuE8", nichos: ["Wellness", "Moda"] },
     { marca: "TNC",                titulo: "Performance, proteção e estilo",    youtube: "k-rN-OCzZnc", nichos: ["Wellness", "Moda", "Acessórios"] },
-    { marca: "Fita Up",            titulo: "A calcinha certa para o treino",    youtube: "XPsDLyligZc", nichos: ["Wellness", "Cuidado pessoal"] },
+    { marca: "Toda Up",            titulo: "A calcinha certa para o treino",    youtube: "XPsDLyligZc", nichos: ["Wellness", "Cuidado pessoal"] },
     { marca: "MOVE",               titulo: "Presente de Dia das Mães",          youtube: "_lFoq8jQJjk", nichos: ["Wellness"] },
     { marca: "Kaisan",             titulo: "O look que te acompanha",           youtube: "bvQzKu2s2Gk", nichos: ["Wellness", "Moda"] },
     { marca: "Fillgas",            titulo: "Conheça a Fillgas",                 youtube: "3QUs3hSrr-E", nichos: ["Wellness"] },
-    { marca: "Fita Up",            titulo: "Fita Up agora é Toda Up",           youtube: "vS7XOVfh93E", nichos: ["Wellness", "Moda"] },
+    { marca: "Toda Up",            titulo: "Fita Up agora é Toda Up",           youtube: "vS7XOVfh93E", nichos: ["Wellness", "Moda"] },
     { marca: "Amo Positano",       titulo: "O detalhe que muda o resultado",    youtube: "YwLN76WoESw", nichos: ["Wellness", "Moda"] },
     { marca: "Pink Perfect",       titulo: "Mãe de gêmeos e autocuidado",       youtube: "H17vc4815pQ", nichos: ["Wellness", "Cuidado pessoal"] },
     { marca: "Jui",                titulo: "Refri sem peso na consciência",     youtube: "5p9ms-hJ7hU", nichos: ["Wellness"] },
@@ -822,7 +838,7 @@ const CONFIG = {
     { marca: "G Beauty",           titulo: "Salvando o cabelo pós-corrida",     youtube: "7KReTOucm88", nichos: ["Cuidado pessoal"] },
     { marca: "Pink Perfect",       titulo: "5 hacks que mudaram minha pele",    youtube: "YF-XJ0gWEKo", nichos: ["Cuidado pessoal"] },
     { marca: "Pink Perfect",       titulo: "Glass skin em 1 passo",             youtube: "cYulgru3DZ8", nichos: ["Cuidado pessoal"] },
-    { marca: "Diego Cardoso Hair", titulo: "Produtos Iszi no salão",            youtube: "mbc6912_DPs", nichos: ["Cuidado pessoal", "Experiências"] },
+    { marca: "Diego Cardoso Hair + Iszi", titulo: "Produtos Iszi no salão",            youtube: "mbc6912_DPs", nichos: ["Cuidado pessoal", "Experiências"] },
     { marca: "Aura Beauty",        titulo: "Linha Aphrodite Garden",            youtube: "FBNKhVCeuMk", nichos: ["Cuidado pessoal"] },
     { marca: "Dove",               titulo: "Desodorante para o corpo inteiro",  youtube: "rGXwfVvzudI", nichos: ["Cuidado pessoal"] },
     { marca: "Iszi",               titulo: "Esqueceu algo?",                    youtube: "G-S0n29DT5s", nichos: ["Cuidado pessoal"] },
@@ -863,17 +879,17 @@ const CONFIG = {
   //   Exemplo de métrica: { nome: "Vendas no período", valor: "+62%" }
   resultadosTitulo: "Resultados de <em>campanha</em>",
   resultados: [
-    { rotulo: "Vendas orgânicas", titulo: "Toda Up",         texto: "17 vendas com um repost orgânico da marca, sem investir em tráfego pago." },
-    { rotulo: "Performance",      titulo: "1,6 mi de views", texto: "O vídeo passou de 1,6 milhão de visualizações e a marca ainda usou o material em tráfego pago, gerando vendas." },
+    { rotulo: "Vendas orgânicas", titulo: "Toda Up",         texto: "17 vendas com um repost orgânico da marca, em menos de 24h, sem investir em tráfego pago." },
+    { rotulo: "Performance",      titulo: "Pink Perfect",    texto: "O vídeo passou de 1,6 milhão de visualizações e a marca ainda usou o material em tráfego pago, gerando vendas." },
     { rotulo: "Recontratação",    titulo: "Lojão do Brás",   texto: "A marca voltou a contratar para uma nova produção de conteúdo." }
   ],
 
   // EDITE AQUI: depoimentos de clientes
   // Se a lista ficar vazia, o bloco de depoimentos some.
   depoimentos: [
-    { texto: "Conheci a Sté por indicação e desde o primeiro contato ela sempre foi atenciosa, alto astral e muito criativa! A Sté veste a camisa e dá o seu melhor em absolutamente tudo que faz, tem brilho no olhar e uma dedicação inspiradora!", nome: "Chicas Sirenas", empresa: "@chicassirenas", cor: "#3a3b38" },
-    { texto: "Ste, você brilhou muito, vi que realmente se empenhou em todas as entregas, trouxe com muita excelência o que pedimos, o time aqui ficou bem animado com tudo. Parabéns mesmo!", nome: "LeFruit", empresa: "@lefruitcosmetic", cor: "#3a3b38" },
-    { texto: "Amei, ficou perfeito, linda, linda, linda! Arrasou demais. Em breve teremos vários lançamentos, vou te chamar de novo!", nome: "Koasis Beauty", empresa: "@koasisbeauty.oficial", cor: "#3a3b38" }
+    { texto: "Conheci a Sté por indicação e desde o primeiro contato ela sempre foi atenciosa, alto astral e muito criativa! A Sté veste a camisa e dá o seu melhor em absolutamente tudo que faz, tem brilho no olhar e uma dedicação inspiradora!", nome: "Chicas Sirenas", empresa: "@chicassirenas", logo: "logo-chicassirenas.jpg", cor: "#3a3b38" },
+    { texto: "Ste, você brilhou muito, vi que realmente se empenhou em todas as entregas, trouxe com muita excelência o que pedimos, o time aqui ficou bem animado com tudo. Parabéns mesmo!", nome: "LeFruit", empresa: "@lefruitcosmetic", logo: "logo-lefruit.jpg", cor: "#3a3b38" },
+    { texto: "Amei, ficou perfeito, linda, linda, linda! Arrasou demais. Em breve teremos vários lançamentos, vou te chamar de novo!", nome: "Koasis Beauty", empresa: "@koasisbeauty.oficial", logo: "logo-koasis.jpg", cor: "#3a3b38" }
   ],
 
   // EDITE AQUI: contato e redes sociais
@@ -946,9 +962,15 @@ if (C.numerosCapa.length) {
 // Faixa de marcas (a lista se repete para o movimento ficar contínuo)
 if (C.marcas.length) {
   $("[data-faixa-titulo]").textContent = C.marcasTitulo;
-  const listaMarcas = C.marcas.map(m => `<li>${m}</li>`).join("");
+  // Mistura: uma marca grande a cada 4 marcas, começando por uma grande
+  const grandes = C.marcasGrandes || [], misturadas = [];
+  C.marcas.forEach((m, i) => {
+    if (grandes.length && i % 4 === 0) misturadas.push(grandes[(i / 4) % grandes.length]);
+    misturadas.push(m);
+  });
+  const listaMarcas = misturadas.map(m => `<li>${m}</li>`).join("");
   const faixa = $("[data-faixa]");
-  faixa.style.setProperty("--duracao", Math.max(30, C.marcas.length * 3.2) + "s");
+  faixa.style.setProperty("--duracao", Math.max(30, misturadas.length * 3.2) + "s");
   faixa.innerHTML = `<ul class="faixa-lista">${listaMarcas}</ul><ul class="faixa-lista" aria-hidden="true">${listaMarcas}</ul>`;
 } else {
   $("[data-bloco-faixa]").hidden = true;
@@ -1096,7 +1118,7 @@ if (C.depoimentos.length) {
     <figure class="depoimento revelar" style="--atraso:${i * .1}s">
       <blockquote><p>${d.texto}</p></blockquote>
       <figcaption>
-        <span class="avatar" style="background:${d.cor}" aria-hidden="true">${iniciais(d.nome)}</span>
+        ${d.logo ? `<img class="avatar" src="${d.logo}" alt="" aria-hidden="true">` : `<span class="avatar" style="background:${d.cor}" aria-hidden="true">${iniciais(d.nome)}</span>`}
         <span><strong>${d.nome}</strong><span>${d.empresa}</span></span>
       </figcaption>
     </figure>`).join("");
